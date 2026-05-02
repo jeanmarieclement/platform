@@ -52,6 +52,7 @@ func take_damage(amount: int) -> void:
 		return
 	hp -= amount
 	if hp <= 0:
+		SFXManager.play_hit()
 		_die()
 
 func _die() -> void:

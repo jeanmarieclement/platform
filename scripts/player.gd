@@ -32,6 +32,7 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
+		SFXManager.play_jump()
 
 	velocity.x = direction * speed if direction != 0 else move_toward(velocity.x, 0, speed * 2)
 
@@ -66,6 +67,7 @@ func _shoot() -> void:
 	if not GameState.use_ammo():
 		return
 	_shoot_cooldown = SHOOT_COOLDOWN
+	SFXManager.play_shoot()
 	var bullet: Node2D = bullet_scene.instantiate()
 	get_parent().add_child(bullet)
 	bullet.global_position = shoot_point.global_position
@@ -79,6 +81,7 @@ func _pause() -> void:
 	get_tree().root.add_child(pause_menu)
 
 func _die() -> void:
+	SFXManager.play_death()
 	set_physics_process(false)
 	get_tree().change_scene_to_file.call_deferred("res://scenes/game/ui/game_over.tscn")
 

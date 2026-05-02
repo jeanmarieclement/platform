@@ -6,4 +6,5 @@ func _ready() -> void:
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
 		GameState.heal(GameState.HP_SEGMENT)
+		SFXManager.play_pickup()
 		queue_free()

@@ -72,8 +72,21 @@ func _die() -> void:
 	state = State.DEAD
 	GameState.add_score(score_value)
 	set_physics_process(false)
+	SFXManager.play_hit()
+	var particles: CPUParticles2D = CPUParticles2D.new()
+	get_parent().add_child(particles)
+	particles.global_position = global_position
+	particles.emitting = true
+	particles.one_shot = true
+	particles.explosiveness = 1.0
+	particles.amount = 16
+	particles.lifetime = 0.5
+	particles.initial_velocity_min = 80.0
+	particles.initial_velocity_max = 160.0
+	particles.color = Color(1.0, 0.5, 0.1)
+	get_tree().create_timer(0.6).timeout.connect(particles.queue_free)
 	var tween: Tween = create_tween()
-	tween.tween_property(self, "modulate:a", 0.0, 0.4)
+	tween.tween_property(self, "modulate:a", 0.0, 0.3)
 	tween.tween_callback(queue_free)
 
 func _flip_to_direction(dir: float) -> void:
