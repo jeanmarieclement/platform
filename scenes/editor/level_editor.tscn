@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://level_editor"]
+
+[ext_resource type="Script" path="res://scripts/editor/level_editor.gd" id="1_le"]
+
+[node name="LevelEditor" type="VBoxContainer"]
+script = ExtResource("1_le")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="HBox" type="HBoxContainer" parent="."]
+size_flags_vertical = 3
+
+[node name="Palette" type="VBoxContainer" parent="HBox"]
+custom_minimum_size = Vector2(160, 0)
+
+[node name="TilesLabel" type="Label" parent="HBox/Palette"]
+text = "TILES"
+
+[node name="TileGrid" type="GridContainer" parent="HBox/Palette"]
+columns = 4
+
+[node name="SpawnsLabel" type="Label" parent="HBox/Palette"]
+text = "SPAWNS"
+
+[node name="SpawnType" type="OptionButton" parent="HBox/Palette"]
+
+[node name="ToolLabel" type="Label" parent="HBox/Palette"]
+text = "TOOL"
+
+[node name="ToolBtns" type="HBoxContainer" parent="HBox/Palette"]
+
+[node name="PaintBtn" type="Button" parent="HBox/Palette/ToolBtns"]
+text = "Paint"
+
+[node name="SpawnBtn" type="Button" parent="HBox/Palette/ToolBtns"]
+text = "Spawn"
+
+[node name="EraseBtn" type="Button" parent="HBox/Palette/ToolBtns"]
+text = "Erase"
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="HBox"]
+size_flags_horizontal = 3
+
+[node name="Viewport" type="SubViewport" parent="HBox/ViewportContainer"]
+size = Vector2i(960, 540)
+
+[node name="EditorWorld" type="Node2D" parent="HBox/ViewportContainer/Viewport"]
+
+[node name="TileMap" type="TileMap" parent="HBox/ViewportContainer/Viewport/EditorWorld"]
+
+[node name="SpawnMarkers" type="Node2D" parent="HBox/ViewportContainer/Viewport/EditorWorld"]
+
+[node name="Toolbar" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 40)
+
+[node name="SaveBtn" type="Button" parent="Toolbar"]
+text = "Save JSON"
+
+[node name="LoadBtn" type="Button" parent="Toolbar"]
+text = "Load JSON"
+
+[node name="TestBtn" type="Button" parent="Toolbar"]
+text = "Test Level"
+
+[node name="NewBtn" type="Button" parent="Toolbar"]
+text = "New"
+
+[node name="StatusLabel" type="Label" parent="Toolbar"]
+size_flags_horizontal = 3
+text = "Ready"
+
+[connection signal="pressed" from="HBox/Palette/ToolBtns/PaintBtn" to="." method="_on_paint_btn_pressed"]
+[connection signal="pressed" from="HBox/Palette/ToolBtns/SpawnBtn" to="." method="_on_spawn_btn_pressed"]
+[connection signal="pressed" from="HBox/Palette/ToolBtns/EraseBtn" to="." method="_on_erase_btn_pressed"]
+[connection signal="pressed" from="Toolbar/SaveBtn" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="Toolbar/LoadBtn" to="." method="_on_load_pressed"]
+[connection signal="pressed" from="Toolbar/TestBtn" to="." method="_on_test_pressed"]
+[connection signal="pressed" from="Toolbar/NewBtn" to="." method="_on_new_pressed"]
