@@ -17,7 +17,7 @@ func load_level(level_num: int) -> void:
 
 func next_level() -> void:
 	var next: int = GameState.current_level + 1
-	if next > LEVEL_PATHS.size():
+	if not LEVEL_PATHS.has(next):
 		get_tree().change_scene_to_file("res://scenes/game/ui/credits.tscn")
 	else:
 		load_level(next)
