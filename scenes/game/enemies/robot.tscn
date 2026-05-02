@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://robot"]
 
 [ext_resource type="Script" path="res://scripts/enemies/robot.gd" id="1_robot"]
+[ext_resource type="PackedScene" uid="uid://bullet" path="res://scenes/game/bullet.tscn" id="2_bullet"]
 
 [node name="Robot" type="CharacterBody2D"]
 script = ExtResource("1_robot")
-collision_layer = 8
+collision_layer = 4
 collision_mask = 2
+bullet_scene = ExtResource("2_bullet")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 
