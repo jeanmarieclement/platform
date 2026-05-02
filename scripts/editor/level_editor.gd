@@ -1,4 +1,3 @@
-# scripts/editor/level_editor.gd
 extends Control
 
 enum Tool { PAINT, SPAWN, ERASE }
@@ -36,7 +35,8 @@ func _setup_tile_palette() -> void:
 		var btn: Button = Button.new()
 		btn.text = str(i)
 		btn.custom_minimum_size = Vector2(32, 32)
-		btn.pressed.connect(func(): current_tile_id = i; current_tool = Tool.PAINT)
+		var id: int = i
+		btn.pressed.connect(func(): current_tile_id = id; current_tool = Tool.PAINT)
 		grid.add_child(btn)
 
 func _input(event: InputEvent) -> void:
