@@ -1,4 +1,4 @@
-extends "res://scripts/enemy_base.gd"
+extends EnemyBase
 
 @export var bullet_scene: PackedScene
 @export var shoot_cooldown: float = 2.0
@@ -7,13 +7,11 @@ var _shoot_timer: float = 0.0
 
 func _ready() -> void:
 	super._ready()
-	max_hp = 50
-	hp = max_hp
-	patrol_speed = 80.0
 	chase_speed = 140.0
-	detection_range = 250.0
 	attack_range = 220.0
 	score_value = 150
+	hp = max_hp
+	_shoot_timer = shoot_cooldown
 
 func _process_state(delta: float) -> void:
 	_shoot_timer -= delta

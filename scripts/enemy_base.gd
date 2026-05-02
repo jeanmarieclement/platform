@@ -1,3 +1,4 @@
+class_name EnemyBase
 extends CharacterBody2D
 
 enum State { PATROL, CHASE, ATTACK, DEAD }
@@ -13,16 +14,18 @@ var hp: int
 var state: State = State.PATROL
 var patrol_dir: float = 1.0
 var _player: Node2D = null
+var _sprite: AnimatedSprite2D = null
 
 const GRAVITY: float = 900.0
 
 func _ready() -> void:
 	add_to_group("enemies")
 	hp = max_hp
+	_sprite = get_node_or_null("AnimatedSprite2D")
 	_find_player()
 
 func _find_player() -> void:
-	var players: Array = get_tree().get_nodes_in_group("player")
+	var players: Array[Node] = get_tree().get_nodes_in_group("player")
 	if players.size() > 0:
 		_player = players[0]
 
@@ -74,5 +77,5 @@ func _die() -> void:
 	tween.tween_callback(queue_free)
 
 func _flip_to_direction(dir: float) -> void:
-	if has_node("AnimatedSprite2D"):
-		$AnimatedSprite2D.flip_h = dir < 0
+	if _sprite:
+		_sprite.flip_h = dir < 0
