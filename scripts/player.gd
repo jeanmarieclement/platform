@@ -14,9 +14,12 @@ const STOMP_BOUNCE: float = -280.0
 var facing_right: bool = true
 var _shoot_cooldown: float = 0.0
 const SHOOT_COOLDOWN: float = 0.3
+var _dying: bool = false
 
 func _ready() -> void:
 	add_to_group("player")
+	assert(stomp_area != null, "Player: StompArea node missing")
+	assert(shoot_point != null, "Player: ShootPoint node missing")
 	stomp_area.body_entered.connect(_on_stomp_body_entered)
 
 func _physics_process(delta: float) -> void:
@@ -40,12 +43,13 @@ func _physics_process(delta: float) -> void:
 		_shoot()
 
 	if Input.is_action_just_pressed("ui_cancel"):
-		get_tree().change_scene_to_file("res://scenes/game/ui/pause_menu.tscn")
+		_pause()
 
 	_update_animation(direction)
 	move_and_slide()
 
-	if GameState.is_dead():
+	if not _dying and GameState.is_dead():
+		_dying = true
 		_die()
 
 func _update_animation(direction: float) -> void:
@@ -57,7 +61,7 @@ func _update_animation(direction: float) -> void:
 		sprite.play("idle")
 
 func _shoot() -> void:
-	if bullet_scene == null:
+	if bullet_scene == null or shoot_point == null:
 		return
 	if not GameState.use_ammo():
 		return
@@ -67,9 +71,16 @@ func _shoot() -> void:
 	bullet.global_position = shoot_point.global_position
 	bullet.set_direction(Vector2.RIGHT if facing_right else Vector2.LEFT)
 
+func _pause() -> void:
+	var pause_scene: PackedScene = load("res://scenes/game/ui/pause_menu.tscn")
+	if pause_scene == null:
+		return
+	var pause_menu: Node = pause_scene.instantiate()
+	get_tree().root.add_child(pause_menu)
+
 func _die() -> void:
 	set_physics_process(false)
-	get_tree().change_scene_to_file("res://scenes/game/ui/game_over.tscn")
+	get_tree().change_scene_to_file.call_deferred("res://scenes/game/ui/game_over.tscn")
 
 func _on_stomp_body_entered(body: Node) -> void:
 	if body.is_in_group("enemies") and velocity.y > 0:
