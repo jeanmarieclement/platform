@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://turret"]
+
+[ext_resource type="Script" path="res://scripts/enemies/turret.gd" id="1_turret"]
+[ext_resource type="PackedScene" uid="uid://bullet" path="res://scenes/game/bullet.tscn" id="2_bullet"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(28, 32)
+
+[node name="Turret" type="CharacterBody2D"]
+script = ExtResource("1_turret")
+collision_layer = 4
+collision_mask = 2
+bullet_scene = ExtResource("2_bullet")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")

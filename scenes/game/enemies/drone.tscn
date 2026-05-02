@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://drone"]
+
+[ext_resource type="Script" path="res://scripts/enemies/drone.gd" id="1_drone"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1"]
+height = 24.0
+radius = 10.0
+
+[node name="Drone" type="CharacterBody2D"]
+script = ExtResource("1_drone")
+collision_layer = 4
+collision_mask = 0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_1")
