@@ -9,6 +9,7 @@ func _ready() -> void:
 	hp = max_hp
 	detection_range = 300.0
 	attack_range = 60.0
+	chase_speed = 120.0
 	score_value = 200
 	set_physics_process(false)
 	set_process(true)
