@@ -24,11 +24,16 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func _process(delta: float) -> void:
-	if _dead or _player == null:
+	if _dead:
+		return
+	if not is_instance_valid(_player):
+		_player = null
+		return
+	var dist: float = global_position.distance_to(_player.global_position)
+	if dist > detection_range:
 		return
 	_shoot_timer -= delta
-	var dist: float = global_position.distance_to(_player.global_position)
-	if dist <= detection_range and _shoot_timer <= 0:
+	if _shoot_timer <= 0:
 		_shoot()
 		_shoot_timer = shoot_interval
 

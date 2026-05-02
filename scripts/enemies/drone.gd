@@ -17,7 +17,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if state == State.DEAD:
 		return
-	if _player == null:
+	if not is_instance_valid(_player):
+		_player = null
 		_find_player()
 		return
 	_update_state()
