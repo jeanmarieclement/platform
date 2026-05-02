@@ -21,8 +21,7 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 		return
 
-	velocity = direction * speed
-	var collision: KinematicCollision2D = move_and_collide(velocity * delta)
+	var collision: KinematicCollision2D = move_and_collide(direction * speed * delta)
 	if collision:
 		var collider: Node = collision.get_collider()
 		if collider != null and collider.is_in_group("enemies"):
