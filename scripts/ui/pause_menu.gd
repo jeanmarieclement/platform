@@ -9,4 +9,5 @@ func _on_resume_pressed() -> void:
 
 func _on_menu_pressed() -> void:
 	get_tree().paused = false
+	queue_free()
 	LevelManager.goto_main_menu()

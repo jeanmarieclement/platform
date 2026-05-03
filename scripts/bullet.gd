@@ -24,7 +24,9 @@ func _physics_process(delta: float) -> void:
 	var collision: KinematicCollision2D = move_and_collide(direction * speed * delta)
 	if collision:
 		var collider: Node = collision.get_collider()
-		if collider != null and collider.is_in_group("enemies"):
-			if collider.has_method("take_damage"):
+		if collider != null:
+			if collider.is_in_group("enemies") and collider.has_method("take_damage"):
 				collider.take_damage(damage)
+			elif collider.is_in_group("player"):
+				GameState.take_damage(damage)
 		queue_free()

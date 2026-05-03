@@ -28,6 +28,9 @@ func _process(delta: float) -> void:
 		return
 	if not is_instance_valid(_player):
 		_player = null
+		var players: Array[Node] = get_tree().get_nodes_in_group("player")
+		if players.size() > 0:
+			_player = players[0]
 		return
 	var dist: float = global_position.distance_to(_player.global_position)
 	if dist > detection_range:

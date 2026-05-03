@@ -9,6 +9,7 @@ const LEVEL_PATHS: Dictionary = {
 func load_level(level_num: int) -> void:
 	GameState.current_level = level_num
 	GameState.reset()
+	GameState.test_level_path = ""
 	var path: String = LEVEL_PATHS.get(level_num, "")
 	if path.is_empty():
 		push_error("No scene for level %d" % level_num)

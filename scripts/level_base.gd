@@ -1,4 +1,3 @@
-# scripts/level_base.gd
 extends Node2D
 
 @export var level_json: String = "res://resources/levels/level_1.json"
@@ -13,6 +12,8 @@ func _ready() -> void:
 	var json_path: String = GameState.test_level_path if not GameState.test_level_path.is_empty() else level_json
 	level_loader.load_from_json(json_path, tilemap, spawns, player, exit_area)
 	exit_area.body_entered.connect(_on_exit_entered)
+	var hud: Node = load("res://scenes/game/ui/hud.tscn").instantiate()
+	add_child(hud)
 
 func _on_exit_entered(body: Node) -> void:
 	if body.is_in_group("player") and GameState.keycard:
