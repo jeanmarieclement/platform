@@ -10,11 +10,15 @@ extends CharacterBody2D
 
 const GRAVITY: float = 900.0
 const STOMP_BOUNCE: float = -280.0
+const IFRAME_DURATION: float = 0.8
+const CONTACT_DAMAGE: int = 20
+const CONTACT_KNOCKBACK: float = 220.0
 
 var facing_right: bool = true
 var _shoot_cooldown: float = 0.0
 const SHOOT_COOLDOWN: float = 0.3
 var _dying: bool = false
+var _iframe_timer: float = 0.0
 
 func _ready() -> void:
 	add_to_group("player")
@@ -24,6 +28,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_shoot_cooldown -= delta
+	_iframe_timer -= delta
 
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
@@ -48,6 +53,12 @@ func _physics_process(delta: float) -> void:
 
 	_update_animation(direction)
 	move_and_slide()
+	_check_enemy_contact()
+
+	if _iframe_timer > 0:
+		sprite.modulate.a = 0.4 if fmod(_iframe_timer, 0.2) < 0.1 else 1.0
+	else:
+		sprite.modulate.a = 1.0
 
 	if not _dying and GameState.is_dead():
 		_dying = true
@@ -84,6 +95,24 @@ func _die() -> void:
 	SFXManager.play_death()
 	set_physics_process(false)
 	get_tree().change_scene_to_file.call_deferred("res://scenes/game/ui/game_over.tscn")
+
+func _check_enemy_contact() -> void:
+	if _iframe_timer > 0 or _dying:
+		return
+	for i in get_slide_collision_count():
+		var col: KinematicCollision2D = get_slide_collision(i)
+		var collider := col.get_collider()
+		if collider == null or not collider.is_in_group("enemies"):
+			continue
+		var normal: Vector2 = col.get_normal()
+		if normal.y < -0.7:
+			continue  # stomp collision — StompArea handles it
+		GameState.take_damage(CONTACT_DAMAGE)
+		velocity.x = normal.x * CONTACT_KNOCKBACK
+		velocity.y = -180.0
+		_iframe_timer = IFRAME_DURATION
+		SFXManager.play_hit()
+		break
 
 func _on_stomp_body_entered(body: Node) -> void:
 	if body.is_in_group("enemies") and velocity.y > 0:
