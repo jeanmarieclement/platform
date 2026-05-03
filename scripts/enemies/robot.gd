@@ -44,7 +44,7 @@ func _shoot() -> void:
 		return
 	var bullet: Node2D = bullet_scene.instantiate()
 	get_parent().add_child(bullet)
-	bullet.global_position = global_position
 	var dir: Vector2 = (_player.global_position - global_position).normalized()
+	bullet.global_position = global_position + dir * 20.0
 	bullet.set_direction(dir)
 	bullet.damage = 15
