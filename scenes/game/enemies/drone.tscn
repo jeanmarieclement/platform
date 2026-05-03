@@ -1,6 +1,18 @@
 [gd_scene format=3 uid="uid://drone"]
 
 [ext_resource type="Script" path="res://scripts/enemies/drone.gd" id="1_drone"]
+[ext_resource type="Texture2D" uid="uid://6gd4m2ru3yl7" path="res://assets/sprites/drone.png" id="2_tex"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1"]
 height = 24.0
@@ -12,6 +24,8 @@ collision_layer = 4
 collision_mask = 0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1")
+animation = &"default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_1")

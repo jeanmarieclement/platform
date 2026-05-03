@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://gen_assets"]
+
+[ext_resource type="Script" path="res://tools/gen_assets.gd" id="1_gen"]
+
+[node name="GenAssets" type="Node"]
+script = ExtResource("1_gen")

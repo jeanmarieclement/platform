@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bullet"]
 
 [ext_resource type="Script" path="res://scripts/bullet.gd" id="1_bullet"]
+[ext_resource type="Texture2D" uid="uid://hlusbok5fmcc" path="res://assets/sprites/bullet.png" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(8, 4)
@@ -11,6 +12,7 @@ collision_layer = 32
 collision_mask = 7
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_1")

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ammo_box"]
 
 [ext_resource type="Script" path="res://scripts/pickups/ammo_box.gd" id="1_ab"]
+[ext_resource type="Texture2D" uid="uid://b4ik6lkq0eru4" path="res://assets/sprites/ammo_box.png" id="2_tex"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 12.0
@@ -11,6 +12,7 @@ collision_mask = 1
 script = ExtResource("1_ab")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_1")

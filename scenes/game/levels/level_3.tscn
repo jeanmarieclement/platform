@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/level_base.gd" id="1_lb"]
 [ext_resource type="Script" path="res://scripts/level_loader.gd" id="2_ll"]
 [ext_resource type="PackedScene" uid="uid://player" path="res://scenes/game/player.tscn" id="3_player"]
+[ext_resource type="TileSet" path="res://resources/tilesets/sci_fi.tres" id="4_tileset"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(32, 64)
@@ -12,6 +13,7 @@ script = ExtResource("1_lb")
 level_json = "res://resources/levels/level_3.json"
 
 [node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource("4_tileset")
 
 [node name="Spawns" type="Node2D" parent="."]
 

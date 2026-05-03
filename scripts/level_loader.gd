@@ -41,14 +41,14 @@ func load_from_json(json_path: String, tilemap: TileMap, spawn_root: Node, playe
 
 	for spawn in data.get("spawns", []):
 		var type: String = spawn["type"]
-		var world_pos: Vector2 = Vector2(spawn["x"], spawn["y"]) * TILE_SIZE + Vector2(TILE_SIZE / 2, 0)
+		var world_pos: Vector2 = Vector2(spawn["x"], spawn["y"]) * TILE_SIZE + Vector2(TILE_SIZE / 2.0, 0)
 		_spawn_entity(type, world_pos, spawn_root)
 
 	var ps: Dictionary = data.get("player_start", {"x": 1, "y": 8})
-	player.global_position = Vector2(ps["x"], ps["y"]) * TILE_SIZE + Vector2(TILE_SIZE / 2, 0)
+	player.global_position = Vector2(ps["x"], ps["y"]) * TILE_SIZE + Vector2(TILE_SIZE / 2.0, 0)
 
 	var ex: Dictionary = data.get("exit", {"x": 28, "y": 8})
-	exit_node.global_position = Vector2(ex["x"], ex["y"]) * TILE_SIZE + Vector2(TILE_SIZE / 2, 0)
+	exit_node.global_position = Vector2(ex["x"], ex["y"]) * TILE_SIZE + Vector2(TILE_SIZE / 2.0, 0)
 
 func _spawn_entity(type: String, world_pos: Vector2, parent: Node) -> void:
 	var path: String = SCENE_PATHS.get(type, "")
