@@ -99,17 +99,16 @@ func _die() -> void:
 func _check_enemy_contact() -> void:
 	if _iframe_timer > 0 or _dying:
 		return
-	for i in get_slide_collision_count():
-		var col: KinematicCollision2D = get_slide_collision(i)
-		var collider := col.get_collider()
-		if collider == null or not collider.is_in_group("enemies"):
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		var diff: Vector2 = global_position - enemy.global_position
+		if diff.length() > 20.0:
 			continue
-		var normal: Vector2 = col.get_normal()
-		if normal.y < -0.7:
-			continue  # stomp collision — StompArea handles it
+		if diff.normalized().y < -0.7:
+			continue  # stomp — StompArea handles it
+		var normal: Vector2 = diff.normalized()
 		GameState.take_damage(CONTACT_DAMAGE)
 		velocity.x = normal.x * CONTACT_KNOCKBACK
-		velocity.y = -180.0
+		velocity.y = -320.0
 		_iframe_timer = IFRAME_DURATION
 		SFXManager.play_hit()
 		break

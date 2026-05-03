@@ -10,15 +10,15 @@
     [0,16,7],[0,17,7],[0,18,7],[0,19,7],[0,20,7],[0,21,7]
   ],
   "spawns": [
-    {"type": "robot", "x": 7, "y": 10},
-    {"type": "robot", "x": 14, "y": 10},
-    {"type": "turret", "x": 20, "y": 10},
-    {"type": "turret", "x": 25, "y": 10},
-    {"type": "ammo_box", "x": 5, "y": 10},
-    {"type": "health_pack", "x": 12, "y": 10},
+    {"type": "robot", "x": 12, "y": 10},
+    {"type": "robot", "x": 19, "y": 10},
+    {"type": "turret", "x": 23, "y": 10},
+    {"type": "turret", "x": 26, "y": 10},
+    {"type": "ammo_box", "x": 6, "y": 10},
+    {"type": "health_pack", "x": 9, "y": 10},
     {"type": "ammo_box", "x": 18, "y": 6},
     {"type": "keycard", "x": 27, "y": 10}
   ],
-  "player_start": {"x": 1, "y": 10},
+  "player_start": {"x": 3, "y": 10},
   "exit": {"x": 28, "y": 10}
 }
